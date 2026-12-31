@@ -2,6 +2,18 @@
 
 毕业设计主工程。技术路线：Python 3.11 + XGBoost（已知攻击分类）+ Isolation Forest（仅正常流量训练的异常检测）+ 结构化融合规则 + FastAPI + SQLite + Vue3 + nftables（默认 simulated 模拟防御）。
 
+## 界面截图
+
+| 仪表盘（Bento 布局 + 雷达主视觉） | 封禁记录 |
+|---|---|
+| ![dashboard](docs/images/dashboard.png) | ![defense](docs/images/defense.png) |
+
+| 风险规则矩阵 | 登录页 |
+|---|---|
+| ![fusion](docs/images/fusion.png) | ![login](docs/images/login.png) |
+
+截图中的 1000 条检测记录来自真实 CICIDS2017 测试集抽样（演示 IP 为 RFC 5737 文档地址段）。
+
 ## 目录结构
 
 ```text
@@ -84,7 +96,7 @@ python -m uvicorn nids.api.app:create_app --factory --app-dir src --host 127.0.0
 ## 运行
 
 ```bash
-# 测试（共 40 个）
+# 测试（共 41 个）
 python -m pytest -q
 
 # 阶段 0 数据画像（需先放 CSV 到 data/raw）
@@ -124,11 +136,9 @@ python scripts/exp_pcap_compare.py
 
 真实防火墙模式安全开关：API 切到 real 模式前需在 Linux 目标机设置环境变量 `NIDS_ALLOW_REAL_FIREWALL=1`（未设置时 real 请求会被拒绝）。
 
-# 启动 FastAPI（默认无鉴权；设置环境变量 NIDS_API_TOKEN 开启 Bearer 鉴权）
-python -m uvicorn nids.api.app:create_app --factory --app-dir src --host 127.0.0.1 --port 8000
-```
+## API 核心路径
 
-API 核心路径：`/api/health`、`/api/detect/single`、`/api/detect/batch`、`/api/detect/results`、`/api/detect/batches/{id}`、`/api/fusion/rules`、`/api/defense/bans`、`/api/defense/rollback`、`/api/whitelist`、`/api/log/detection`、`/api/log/defense`、`/api/config/run-mode`、`/api/config/ban-duration`。
+`/api/health`、`/api/detect/single`、`/api/detect/batch`、`/api/detect/results`、`/api/detect/batches/{id}`、`/api/fusion/rules`、`/api/defense/bans`、`/api/defense/rollback`、`/api/whitelist`、`/api/log/detection`、`/api/log/defense`、`/api/config/run-mode`、`/api/config/ban-duration`、`/api/auth/status`。
 
 ## 铁律（来自项目需求与缺陷登记册）
 
@@ -136,3 +146,10 @@ API 核心路径：`/api/health`、`/api/detect/single`、`/api/detect/batch`、
 - Isolation Forest 只用训练集 BENIGN 训练，异常度不是攻击概率；阈值/校准不碰测试集。
 - 两个模型输出语义不同，**不做加权求和**，走结构化规则矩阵。
 - 防御默认 `simulated`，不把模型输出直接拼命令；真实 nftables 只在隔离 Linux VM 启用，必须过白名单/阈值/最大时长/去重/审计/回滚。
+
+## 参与贡献
+
+欢迎提 Issue 或 Pull Request！详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+- 许可证：[MIT License](LICENSE)
+- 提交 Issue 前请阅读 `.github/ISSUE_TEMPLATE/` 中的模板
