@@ -1,0 +1,179 @@
+{
+  "seed": 42,
+  "versions": {
+    "python": "3.11.8",
+    "pandas": "3.1.2",
+    "numpy": "2.3.4",
+    "scikit_learn": "1.9.1"
+  },
+  "features": [
+    "Flow Duration",
+    "Total Fwd Packets",
+    "Total Backward Packets",
+    "Total Length of Fwd Packets",
+    "Total Length of Bwd Packets",
+    "Fwd Packet Length Mean",
+    "Bwd Packet Length Mean",
+    "Fwd Packet Length Std",
+    "Bwd Packet Length Std",
+    "Flow Bytes/s",
+    "Flow Packets/s",
+    "Flow IAT Mean",
+    "Flow IAT Std",
+    "Fwd IAT Mean",
+    "Fwd IAT Std",
+    "SYN Flag Count",
+    "ACK Flag Count",
+    "FIN Flag Count",
+    "RST Flag Count",
+    "Destination Port",
+    "Fwd Header Length",
+    "Bwd Packet Length Max",
+    "Flow IAT Max",
+    "Init_Win_bytes_forward"
+  ],
+  "files": [
+    {
+      "file": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+      "rows": 225745,
+      "encoding_repaired_labels": {}
+    },
+    {
+      "file": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+      "rows": 286467,
+      "encoding_repaired_labels": {}
+    },
+    {
+      "file": "Friday-WorkingHours-Morning.pcap_ISCX.csv",
+      "rows": 191033,
+      "encoding_repaired_labels": {}
+    },
+    {
+      "file": "Monday-WorkingHours.pcap_ISCX.csv",
+      "rows": 529918,
+      "encoding_repaired_labels": {}
+    },
+    {
+      "file": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+      "rows": 288602,
+      "encoding_repaired_labels": {}
+    },
+    {
+      "file": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+      "rows": 170366,
+      "encoding_repaired_labels": {
+        "Web Attack � Brute Force": 1507,
+        "Web Attack � XSS": 652,
+        "Web Attack � Sql Injection": 21
+      }
+    },
+    {
+      "file": "Tuesday-WorkingHours.pcap_ISCX.csv",
+      "rows": 445909,
+      "encoding_repaired_labels": {}
+    },
+    {
+      "file": "Wednesday-workingHours.pcap_ISCX.csv",
+      "rows": 692703,
+      "encoding_repaired_labels": {}
+    }
+  ],
+  "label_conflicts": {
+    "conflict_groups": 706,
+    "conflict_rows": 7138
+  },
+  "split_rows": {
+    "train": 1698616,
+    "validation": 566064,
+    "test": 566063
+  },
+  "class_counts": {
+    "train": {
+      "BENIGN": 1364034,
+      "DOS_HULK": 138643,
+      "DOS_GOLDENEYE": 6175,
+      "DOS_SLOWLORIS": 3477,
+      "DOS_SLOWHTTPTEST": 3299,
+      "DDOS": 76815,
+      "PORTSCAN": 95358,
+      "WEB_ATTACK_BRUTE_FORCE": 903,
+      "WEB_ATTACK_XSS": 390,
+      "WEB_ATTACK_SQL_INJECTION": 13,
+      "BOT": 1180,
+      "INFILTRATION": 22,
+      "FTP_PATATOR": 4762,
+      "SSH_PATATOR": 3538,
+      "HEARTBLEED": 7
+    },
+    "validation": {
+      "BENIGN": 454532,
+      "DOS_HULK": 46215,
+      "DOS_GOLDENEYE": 2059,
+      "DOS_SLOWLORIS": 1160,
+      "DOS_SLOWHTTPTEST": 1100,
+      "DDOS": 25606,
+      "PORTSCAN": 31786,
+      "WEB_ATTACK_BRUTE_FORCE": 302,
+      "WEB_ATTACK_XSS": 131,
+      "WEB_ATTACK_SQL_INJECTION": 4,
+      "BOT": 393,
+      "INFILTRATION": 7,
+      "FTP_PATATOR": 1588,
+      "SSH_PATATOR": 1179,
+      "HEARTBLEED": 2
+    },
+    "test": {
+      "BENIGN": 454531,
+      "DOS_HULK": 46215,
+      "DOS_GOLDENEYE": 2059,
+      "DOS_SLOWLORIS": 1159,
+      "DOS_SLOWHTTPTEST": 1100,
+      "DDOS": 25606,
+      "PORTSCAN": 31786,
+      "WEB_ATTACK_BRUTE_FORCE": 302,
+      "WEB_ATTACK_XSS": 131,
+      "WEB_ATTACK_SQL_INJECTION": 4,
+      "BOT": 393,
+      "INFILTRATION": 7,
+      "FTP_PATATOR": 1588,
+      "SSH_PATATOR": 1180,
+      "HEARTBLEED": 2
+    }
+  },
+  "preprocessor_fit_stats": {
+    "fit_rows": 1698616,
+    "replaced_inf_in_fit": 2563,
+    "imputed_missing_in_fit": 3426,
+    "impute_values": {
+      "Flow Duration": 31319.0,
+      "Total Fwd Packets": 2.0,
+      "Total Backward Packets": 2.0,
+      "Total Length of Fwd Packets": 62.0,
+      "Total Length of Bwd Packets": 122.0,
+      "Fwd Packet Length Mean": 34.0,
+      "Bwd Packet Length Mean": 72.0,
+      "Fwd Packet Length Std": 0.0,
+      "Bwd Packet Length Std": 0.0,
+      "Flow Bytes/s": 4629.43118,
+      "Flow Packets/s": 109.0406843,
+      "Flow IAT Mean": 11472.690477857152,
+      "Flow IAT Std": 137.1216005,
+      "Fwd IAT Mean": 25.0,
+      "Fwd IAT Std": 0.0,
+      "SYN Flag Count": 0.0,
+      "ACK Flag Count": 0.0,
+      "FIN Flag Count": 0.0,
+      "RST Flag Count": 0.0,
+      "Destination Port": 80.0,
+      "Fwd Header Length": 64.0,
+      "Bwd Packet Length Max": 79.0,
+      "Flow IAT Max": 30868.0,
+      "Init_Win_bytes_forward": 251.0
+    }
+  },
+  "sample_weight": {
+    "min": 0.0830192404783654,
+    "max": 16177.295238095237,
+    "computed_on": "train_only"
+  }
+}

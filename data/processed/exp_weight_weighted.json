@@ -1,0 +1,122 @@
+{
+  "variant": "weighted",
+  "params": {
+    "n_estimators": 200,
+    "early_stopping_rounds": 20,
+    "max_depth": 6,
+    "learning_rate": 0.1
+  },
+  "best_iteration": 199,
+  "train_seconds": 279.9035251999994,
+  "weight_stats": {
+    "min": 0.0830192404783654,
+    "max": 16177.295238095237
+  },
+  "validation": {
+    "accuracy": 0.9970533367251759,
+    "macro": {
+      "precision": 0.7883400739276524,
+      "recall": 0.911427295214158,
+      "f1": 0.8245056968504806,
+      "fpr": 0.00020808363207844633
+    },
+    "weighted": {
+      "precision": 0.9983758808887842,
+      "recall": 0.9970533367251759,
+      "f1": 0.9976068258303492,
+      "fpr": 0.0001745912063526467
+    },
+    "watch_per_class": {
+      "BENIGN": {
+        "precision": 0.999958068687903,
+        "recall": 0.9968561069407654,
+        "f1": 0.9984046784347339,
+        "support": 454532
+      },
+      "WEB_ATTACK_BRUTE_FORCE": {
+        "precision": 0.2630098452883263,
+        "recall": 0.6192052980132451,
+        "f1": 0.3692003948667325,
+        "support": 302
+      },
+      "WEB_ATTACK_XSS": {
+        "precision": 0.14478764478764478,
+        "recall": 0.5725190839694656,
+        "f1": 0.23112480739599378,
+        "support": 131
+      },
+      "BOT": {
+        "precision": 0.5894736842105263,
+        "recall": 0.9974554707379135,
+        "f1": 0.7410207939508505,
+        "support": 393
+      },
+      "INFILTRATION": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 7
+      },
+      "HEARTBLEED": {
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1": 0.5714285714285715,
+        "support": 2
+      }
+    }
+  },
+  "test": {
+    "accuracy": 0.9969508694261946,
+    "macro": {
+      "precision": 0.8250365517025464,
+      "recall": 0.9090015659295667,
+      "f1": 0.8380627429311286,
+      "fpr": 0.00021680862788138727
+    },
+    "weighted": {
+      "precision": 0.9983647198023702,
+      "recall": 0.9969508694261946,
+      "f1": 0.9975409661260243,
+      "fpr": 0.00020299884441542007
+    },
+    "watch_per_class": {
+      "BENIGN": {
+        "precision": 0.999949235665697,
+        "recall": 0.9967438964559073,
+        "f1": 0.9983439932569786,
+        "support": 454531
+      },
+      "WEB_ATTACK_BRUTE_FORCE": {
+        "precision": 0.24266666666666667,
+        "recall": 0.6026490066225165,
+        "f1": 0.3460076045627376,
+        "support": 302
+      },
+      "WEB_ATTACK_XSS": {
+        "precision": 0.15572232645403378,
+        "recall": 0.6335877862595419,
+        "f1": 0.25,
+        "support": 131
+      },
+      "BOT": {
+        "precision": 0.5780089153046062,
+        "recall": 0.989821882951654,
+        "f1": 0.7298311444652907,
+        "support": 393
+      },
+      "INFILTRATION": {
+        "precision": 1.0,
+        "recall": 0.42857142857142855,
+        "f1": 0.6,
+        "support": 7
+      },
+      "HEARTBLEED": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8,
+        "support": 2
+      }
+    }
+  },
+  "note": "真实 CICIDS2017 同一切分；比较权重策略相对效果，不替代主模型产物。"
+}

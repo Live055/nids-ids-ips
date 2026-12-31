@@ -1,0 +1,19 @@
+{
+  "paths": {
+    "raw_data": "data/raw",
+    "processed_data": "data/processed",
+    "models": "models",
+    "logs": "logs",
+    "db": "data/nids.db"
+  },
+  "data": {
+    "profile_chunksize": 200000
+  },
+  "defense": {
+    "mode": "simulated",
+    "ban_seconds": 3600,
+    "max_ban_seconds": 86400,
+    "auto_ban_risk_levels": ["high"],
+    "whitelist": ["127.0.0.1"]
+  }
+}

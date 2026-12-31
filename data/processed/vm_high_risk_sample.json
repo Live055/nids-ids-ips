@@ -1,0 +1,31 @@
+{
+  "features": {
+    "Flow Duration": 1083538.0,
+    "Total Fwd Packets": 3.0,
+    "Total Backward Packets": 6.0,
+    "Total Length of Fwd Packets": 26.0,
+    "Total Length of Bwd Packets": 11601.0,
+    "Fwd Packet Length Mean": 8.666666667,
+    "Bwd Packet Length Mean": 1933.5,
+    "Fwd Packet Length Std": 10.26320288,
+    "Bwd Packet Length Std": 1757.789948,
+    "Flow Bytes/s": 10730.58813,
+    "Flow Packets/s": 8.306123089,
+    "Flow IAT Mean": 135442.25,
+    "Flow IAT Std": 377725.315,
+    "Fwd IAT Mean": 6491.0,
+    "Fwd IAT Std": 8165.669109,
+    "SYN Flag Count": 0.0,
+    "ACK Flag Count": 0.0,
+    "FIN Flag Count": 0.0,
+    "RST Flag Count": 0.0,
+    "Destination Port": 80.0,
+    "Fwd Header Length": 72.0,
+    "Bwd Packet Length Max": 4380.0,
+    "Flow IAT Max": 1070206.0,
+    "Init_Win_bytes_forward": 8192.0
+  },
+  "true_label": "DDOS",
+  "pred_label": "DDOS",
+  "confidence": 0.9999997615814209
+}

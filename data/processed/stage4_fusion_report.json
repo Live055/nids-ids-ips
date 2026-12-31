@@ -1,0 +1,221 @@
+{
+  "rules": [
+    {
+      "rule_id": 1,
+      "name": "known-attack-and-anomaly",
+      "priority": 10,
+      "xgb_decision": "attack",
+      "if_decision": "anomaly",
+      "min_xgb_confidence": 0.6,
+      "min_if_anomaly_score": 0.95,
+      "attack_classes": [],
+      "risk_level": "high",
+      "enabled": true
+    },
+    {
+      "rule_id": 2,
+      "name": "high-risk-class",
+      "priority": 20,
+      "xgb_decision": "attack",
+      "if_decision": "normal",
+      "min_xgb_confidence": null,
+      "min_if_anomaly_score": null,
+      "attack_classes": [
+        "HEARTBLEED",
+        "INFILTRATION",
+        "WEB_ATTACK_SQL_INJECTION"
+      ],
+      "risk_level": "high",
+      "enabled": true
+    },
+    {
+      "rule_id": 3,
+      "name": "confident-attack",
+      "priority": 30,
+      "xgb_decision": "attack",
+      "if_decision": "normal",
+      "min_xgb_confidence": 0.9,
+      "min_if_anomaly_score": null,
+      "attack_classes": [],
+      "risk_level": "high",
+      "enabled": true
+    },
+    {
+      "rule_id": 4,
+      "name": "uncertain-attack",
+      "priority": 40,
+      "xgb_decision": "attack",
+      "if_decision": "normal",
+      "min_xgb_confidence": 0.6,
+      "min_if_anomaly_score": null,
+      "attack_classes": [],
+      "risk_level": "medium",
+      "enabled": true
+    },
+    {
+      "rule_id": 7,
+      "name": "any-attack-floor",
+      "priority": 45,
+      "xgb_decision": "attack",
+      "if_decision": "any",
+      "min_xgb_confidence": null,
+      "min_if_anomaly_score": null,
+      "attack_classes": [],
+      "risk_level": "medium",
+      "enabled": true
+    },
+    {
+      "rule_id": 5,
+      "name": "unknown-anomaly",
+      "priority": 50,
+      "xgb_decision": "normal",
+      "if_decision": "anomaly",
+      "min_xgb_confidence": null,
+      "min_if_anomaly_score": 0.95,
+      "attack_classes": [],
+      "risk_level": "medium",
+      "enabled": true
+    },
+    {
+      "rule_id": 6,
+      "name": "fallback",
+      "priority": 100,
+      "xgb_decision": "any",
+      "if_decision": "any",
+      "min_xgb_confidence": null,
+      "min_if_anomaly_score": null,
+      "attack_classes": [],
+      "risk_level": "low",
+      "enabled": true
+    }
+  ],
+  "rule_errors": [],
+  "coverage": {
+    "checked_combinations": 4320,
+    "uncovered_count": 0,
+    "uncovered_examples": []
+  },
+  "reachability": {
+    "first_hit_counts": {
+      "1": 504,
+      "2": 468,
+      "3": 858,
+      "4": 429,
+      "7": 2109,
+      "5": 48,
+      "6": 264
+    },
+    "unreachable_on_grid": [],
+    "note": "启发式网格检查，不等于形式化可达性证明"
+  },
+  "if_threshold": 0.99,
+  "test_rows": 566063,
+  "true_attack_rows": 111532,
+  "true_benign_rows": 454531,
+  "risk_by_truth": {
+    "attack": {
+      "total": 111532,
+      "low": 37,
+      "low_rate": 0.00033174335616684,
+      "medium": 350,
+      "medium_rate": 0.003138112828605243,
+      "high": 111145,
+      "high_rate": 0.9965301438152279
+    },
+    "benign": {
+      "total": 454531,
+      "low": 449526,
+      "low_rate": 0.9889886498390649,
+      "medium": 4502,
+      "medium_rate": 0.009904714969936043,
+      "high": 503,
+      "high_rate": 0.0011066351909990737
+    }
+  },
+  "risk_alert_metrics": {
+    "high_only": {
+      "tp": 111145,
+      "fp": 503,
+      "fn": 387,
+      "tn": 454028,
+      "precision": 0.9954947692748639,
+      "recall": 0.9965301438152279,
+      "f1": 0.9960121874719957,
+      "fpr": 0.0011066351909990737,
+      "alert_count": 111648
+    },
+    "medium_or_high": {
+      "tp": 111495,
+      "fp": 5005,
+      "fn": 37,
+      "tn": 449526,
+      "precision": 0.9570386266094421,
+      "recall": 0.9996682566438332,
+      "f1": 0.9778890682009542,
+      "fpr": 0.011011350160935117,
+      "alert_count": 116500
+    }
+  },
+  "single_model_alert_metrics": {
+    "xgb_attack": {
+      "tp": 111495,
+      "fp": 606,
+      "fn": 37,
+      "tn": 453925,
+      "precision": 0.9945941606230096,
+      "recall": 0.9996682566438332,
+      "f1": 0.99712475350239,
+      "fpr": 0.0013332423971082281,
+      "alert_count": 112101
+    },
+    "if_anomaly": {
+      "tp": 21873,
+      "fp": 4400,
+      "fn": 89659,
+      "tn": 450131,
+      "precision": 0.832527690023979,
+      "recall": 0.1961141197145214,
+      "f1": 0.3174485686295853,
+      "fpr": 0.009680307833789115,
+      "alert_count": 26273
+    }
+  },
+  "rule_hit_counts": {
+    "1": {
+      "name": "known-attack-and-anomaly",
+      "risk": "high",
+      "count": 21874
+    },
+    "2": {
+      "name": "high-risk-class",
+      "risk": "high",
+      "count": 6
+    },
+    "3": {
+      "name": "confident-attack",
+      "risk": "high",
+      "count": 89768
+    },
+    "4": {
+      "name": "uncertain-attack",
+      "risk": "medium",
+      "count": 280
+    },
+    "7": {
+      "name": "any-attack-floor",
+      "risk": "medium",
+      "count": 173
+    },
+    "5": {
+      "name": "unknown-anomaly",
+      "risk": "medium",
+      "count": 4399
+    },
+    "6": {
+      "name": "fallback",
+      "risk": "low",
+      "count": 449563
+    }
+  },
+  "note": "真实 CICIDS2017 测试集结果；阈值使用待验证的初始配置，未用测试集调参；融合按结构化规则矩阵输出 low/medium/high，不做加权求和。"
+}

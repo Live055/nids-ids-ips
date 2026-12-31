@@ -1,0 +1,11 @@
+CICIDS2017 MachineLearningCSV 下载记录
+
+下载时间: 2026-12-31 19:54 (CST)
+文件名: MachineLearningCSV.zip
+大小: 235,102,953 bytes
+SHA-256: c3f26274b36c837ccf28ffd2dbf4582941c30b3ee70a635c6e5b2f87c4727928
+来源镜像: https://hf-mirror.com/datasets/bencorn/CICIDS2017/resolve/main/csvs/MachineLearningCSV.zip
+原始出处: UNB CIC CIC-IDS2017 官方 MachineLearningCSV.zip（zip 内顶层目录 MachineLearningCVE/，与官方 md5 文件名 MachineLearningCVE.zip 对应）
+完整性: zipfile.testzip() 通过；解压后 8 个 CSV 字节大小与任务02 记录的官方镜像大小逐项一致
+解压位置: data/raw/MachineLearningCVE/
+注意: 镜像再分发件，非官方直连；如需官方校验可对照 UNB 官方 md5（本次未获取到官方 md5 文件）

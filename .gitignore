@@ -1,0 +1,31 @@
+# Python 缓存
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# 前端依赖与构建产物
+frontend/node_modules/
+frontend/dist/
+
+# 运行日志与临时文件
+logs/
+*.log
+
+# 原始数据集（体积大，按 docs/数据获取.md 自行下载）
+data/raw/*
+!data/raw/SOURCE.txt
+
+# 数据库与运行时配置（本地生成，可能含本机地址）
+data/*.db
+data/runtime_config.json
+
+# 模型旧版备份（主模型保留；旧备份用于本地对比，不随仓库分发）
+models/xgb_bundle_300.joblib
+
+# 编辑器 / 操作系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

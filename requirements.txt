@@ -1,0 +1,20 @@
+# 核心数据处理
+numpy
+pandas
+
+# 机器学习
+scikit-learn
+xgboost
+joblib
+
+# 网络流量解析（实时链 / PCAP）
+scapy
+
+# 后端 API
+fastapi
+uvicorn
+python-multipart
+
+# 测试（含 API TestClient 依赖 httpx）
+pytest
+httpx

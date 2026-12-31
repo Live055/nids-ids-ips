@@ -1,0 +1,128 @@
+{
+  "sample": {
+    "true_label": "DDOS",
+    "pred_label": "DDOS",
+    "confidence": 0.9999997615814209
+  },
+  "health": {
+    "code": 0,
+    "message": "ok",
+    "data": {
+      "status": "ok",
+      "mode": "simulated"
+    }
+  },
+  "set_real": [
+    200,
+    {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "mode": "real"
+      }
+    }
+  ],
+  "get_mode": {
+    "code": 0,
+    "message": "ok",
+    "data": {
+      "mode": "real"
+    }
+  },
+  "nft_present_before": false,
+  "detect_http_status": 200,
+  "detect_response": {
+    "code": 0,
+    "message": "ok",
+    "data": {
+      "record_id": 1,
+      "xgb_model_id": null,
+      "if_model_id": null,
+      "xgb_label": "DDoS",
+      "xgb_confidence": 0.9999997615814209,
+      "xgb_attack_score": 0.9999997615814209,
+      "if_raw_score": 0.0047994842246210645,
+      "if_anomaly_score": 0.9138778715787866,
+      "if_is_anomaly": false,
+      "risk_level": "high",
+      "hit_rule": [
+        3
+      ],
+      "detect_time": "2026-12-31T14:38:53Z",
+      "run_mode": "real"
+    }
+  },
+  "nft_present_after_detect": true,
+  "db_ban": {
+    "id": 1,
+    "detection_id": 1,
+    "blocked_ip": "198.51.100.89",
+    "risk_level": "high",
+    "reason": "auto_ban: risk=high, detection_id=1",
+    "ban_time": "2026-12-31T14:38:53Z",
+    "absolute_expire_at": "2026-12-31T15:38:53Z",
+    "released_at": null,
+    "backend_ref": "nft:blocklist:blocked_ips:198.51.100.89",
+    "status": "active",
+    "operator": "auto",
+    "run_mode": "real"
+  },
+  "db_audit_add": {
+    "id": 1,
+    "action_time": "2026-12-31T14:38:53Z",
+    "action": "add_rule",
+    "defense_rule_id": 1,
+    "target_ip": "198.51.100.89",
+    "result": "success",
+    "detail": "{\"op\": \"add_rule\", \"reason\": \"auto_ban: risk=high, detection_id=1\", \"duration_seconds\": 3600, \"absolute_expire_at\": \"2026-12-31T15:38:53Z\", \"backend_ref\": \"nft:blocklist:blocked_ips:198.51.100.89\", \"risk_level\": \"high\", \"detection_id\": 1}",
+    "operator": "auto",
+    "run_mode": "real"
+  },
+  "unban_http_status": 200,
+  "unban_response": {
+    "code": 0,
+    "message": "ok",
+    "data": {
+      "ban_id": 1,
+      "ip": "198.51.100.89",
+      "status": "released",
+      "released_at": "2026-12-31T14:38:53Z"
+    }
+  },
+  "nft_present_after_unban": false,
+  "db_ban_after_unban": {
+    "id": 1,
+    "detection_id": 1,
+    "blocked_ip": "198.51.100.89",
+    "risk_level": "high",
+    "reason": "auto_ban: risk=high, detection_id=1",
+    "ban_time": "2026-12-31T14:38:53Z",
+    "absolute_expire_at": "2026-12-31T15:38:53Z",
+    "released_at": "2026-12-31T14:38:53Z",
+    "backend_ref": "nft:blocklist:blocked_ips:198.51.100.89",
+    "status": "released",
+    "operator": "auto",
+    "run_mode": "real"
+  },
+  "db_audit_unban": {
+    "id": 2,
+    "action_time": "2026-12-31T14:38:53Z",
+    "action": "unban",
+    "defense_rule_id": 1,
+    "target_ip": "198.51.100.89",
+    "result": "success",
+    "detail": "{\"op\": \"unban\", \"reason\": \"vm_real_mode_test_cleanup\"}",
+    "operator": "manual",
+    "run_mode": "real"
+  },
+  "restore_simulated": [
+    200,
+    {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "mode": "simulated"
+      }
+    }
+  ]
+}

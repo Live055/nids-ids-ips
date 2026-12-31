@@ -1,0 +1,98 @@
+{
+  "ablation": {
+    "xgb_only": {
+      "tp": 111495,
+      "fp": 606,
+      "fn": 37,
+      "tn": 453925,
+      "precision": 0.9945941606230096,
+      "recall": 0.9996682566438332,
+      "f1": 0.99712475350239,
+      "fpr": 0.0013332423971082281,
+      "alert_count": 112101
+    },
+    "if_only": {
+      "tp": 21873,
+      "fp": 4400,
+      "fn": 89659,
+      "tn": 450131,
+      "precision": 0.832527690023979,
+      "recall": 0.1961141197145214,
+      "f1": 0.3174485686295853,
+      "fpr": 0.009680307833789115,
+      "alert_count": 26273
+    },
+    "fusion_high_only": {
+      "tp": 111145,
+      "fp": 503,
+      "fn": 387,
+      "tn": 454028,
+      "precision": 0.9954947692748639,
+      "recall": 0.9965301438152279,
+      "f1": 0.9960121874719957,
+      "fpr": 0.0011066351909990737,
+      "alert_count": 111648
+    },
+    "fusion_medium_or_high": {
+      "tp": 111495,
+      "fp": 5005,
+      "fn": 37,
+      "tn": 449526,
+      "precision": 0.9570386266094421,
+      "recall": 0.9996682566438332,
+      "f1": 0.9778890682009542,
+      "fpr": 0.011011350160935117,
+      "alert_count": 116500
+    },
+    "xgb_multiclass_test": {
+      "accuracy": 0.9984683683618254,
+      "macro_f1": 0.8799460948573906,
+      "weighted_f1": 0.9985537424816695,
+      "best_iteration": 998
+    },
+    "if_test": {
+      "threshold": 0.99,
+      "precision": 0.832527690023979,
+      "recall": 0.1961141197145214,
+      "f1": 0.3174485686295853,
+      "fpr": 0.009680307833789115,
+      "roc_auc": 0.7380830634193891,
+      "pr_auc": 0.4619038445391387
+    },
+    "note": "真实 CICIDS2017 测试集（566,063 行）；融合阈值为待验证初始配置。"
+  },
+  "timing": {
+    "sample_rows": 2000,
+    "xgb_predict_proba_seconds": 0.054519599998457124,
+    "xgb_predict_proba_ms_per_row": 0.027259799999228562,
+    "if_decision_function_seconds": 0.02256449999913457,
+    "if_decision_function_ms_per_row": 0.011282249999567284,
+    "xgb_preprocess_seconds": 0.021915399996942142,
+    "if_preprocess_seconds": 0.005679599998984486,
+    "single_detect_calls": 30,
+    "single_detect_avg_ms": 35.5484133331629,
+    "single_detect_p95_ms": 44.40033000137191,
+    "batch_rows": 200,
+    "batch_total_seconds": 0.06288300000232994,
+    "batch_ms_per_row": 0.3144150000116497,
+    "batch_risk_counts": {
+      "low": 199,
+      "medium": 1,
+      "high": 0
+    },
+    "simulated_ban_count": 100,
+    "simulated_ban_success": 100,
+    "simulated_ban_success_rate": 1.0,
+    "simulated_ban_avg_ms": 4.0277269998478005,
+    "simulated_ban_p95_ms": 4.684844997973413,
+    "note": "模拟后端不调用 nftables，封禁耗时不代表真实内核执行时间"
+  },
+  "versions": {
+    "python": "3.11.8",
+    "xgboost": "3.2.0",
+    "scikit_learn": "1.9.1",
+    "pandas": "3.1.2",
+    "numpy": "2.3.4"
+  },
+  "note": "真实数据真实模型；性能测试在本机进行，受 CPU/磁盘影响，可复现但不同机器绝对值会变。"
+}

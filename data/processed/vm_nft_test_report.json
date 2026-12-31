@@ -1,0 +1,35 @@
+{
+  "nft_version": "nftables v1.0.9 (Old Doc Yak #3)",
+  "kernel": "6.8.0-163-generic",
+  "init_ruleset": "table inet blocklist {\n\tset allowlist {\n\t\ttype ipv4_addr\n\t\tflags interval\n\t\telements = { 127.0.0.0/8, 192.168.17.0/24,\n\t\t\t     192.168.123.0/24 }\n\t}\n\n\tset blocked_ips {\n\t\ttype ipv4_addr\n\t\tflags timeout\n\t}\n\n\tchain input {\n\t\ttype filter hook input priority filter; policy accept;\n\t\tip saddr @allowlist accept\n\t\tip saddr @blocked_ips counter packets 0 bytes 0 drop\n\t}\n}\n",
+  "add_ban": {
+    "ref": "nft:blocklist:blocked_ips:198.51.100.99",
+    "ms": 1.7554750002091168,
+    "element_present": true,
+    "set_dump": "table inet blocklist {\n\tset blocked_ips {\n\t\ttype ipv4_addr\n\t\tflags timeout\n\t\telements = { 198.51.100.99 timeout 1m expires 59s994ms }\n\t}\n}\n"
+  },
+  "duplicate_add": {
+    "second_add_ok": true,
+    "error": null,
+    "before": "table inet blocklist {\n\tset blocked_ips {\n\t\ttype ipv4_addr\n\t\tflags timeout\n\t\telements = { 198.51.100.99 timeout 1m expires 58s490ms }\n\t}\n}",
+    "after": "table inet blocklist {\n\tset blocked_ips {\n\t\ttype ipv4_addr\n\t\tflags timeout\n\t\telements = { 198.51.100.99 timeout 1m expires 58s484ms }\n\t}\n}"
+  },
+  "remove_ban": {
+    "first_remove_returned": true,
+    "element_present_after": false,
+    "second_remove": {
+      "returned": false,
+      "error": null
+    }
+  },
+  "timeout_expire": {
+    "present_immediately": true,
+    "present_after_4_5s": false
+  },
+  "injection_rejected": true,
+  "spoof_baseline_delta": 0,
+  "spoof_blocked_delta": 1,
+  "spoof_whitelisted_delta": 0,
+  "final_ruleset": "table inet blocklist {\n\tset allowlist {\n\t\ttype ipv4_addr\n\t\tflags interval\n\t\telements = { 127.0.0.0/8, 192.168.17.0/24,\n\t\t\t     192.168.123.0/24 }\n\t}\n\n\tset blocked_ips {\n\t\ttype ipv4_addr\n\t\tflags timeout\n\t}\n\n\tchain input {\n\t\ttype filter hook input priority filter; policy accept;\n\t\tip saddr @allowlist accept\n\t\tip saddr @blocked_ips counter packets 1 bytes 41 drop\n\t}\n}\n",
+  "final_blocked_set": "table inet blocklist {\n\tset blocked_ips {\n\t\ttype ipv4_addr\n\t\tflags timeout\n\t}\n}\n"
+}

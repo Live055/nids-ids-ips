@@ -1,0 +1,530 @@
+{
+  "split": {
+    "train_files": [
+      "Monday-WorkingHours.pcap_ISCX.csv",
+      "Tuesday-WorkingHours.pcap_ISCX.csv",
+      "Wednesday-workingHours.pcap_ISCX.csv",
+      "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+      "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+      "Friday-WorkingHours-Morning.pcap_ISCX.csv"
+    ],
+    "val": "train_all 内按重复组随机 20%（仅用于早停）",
+    "test_files": [
+      "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+      "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv"
+    ]
+  },
+  "train_classes": [
+    "BENIGN",
+    "DOS_HULK",
+    "DOS_GOLDENEYE",
+    "DOS_SLOWLORIS",
+    "DOS_SLOWHTTPTEST",
+    "WEB_ATTACK_BRUTE_FORCE",
+    "WEB_ATTACK_XSS",
+    "WEB_ATTACK_SQL_INJECTION",
+    "BOT",
+    "INFILTRATION",
+    "FTP_PATATOR",
+    "SSH_PATATOR",
+    "HEARTBLEED"
+  ],
+  "unseen_test_classes": [
+    "DDOS",
+    "PORTSCAN"
+  ],
+  "counts": {
+    "train": {
+      "BENIGN": 1228707,
+      "DOS_HULK": 138644,
+      "DOS_GOLDENEYE": 6175,
+      "DOS_SLOWLORIS": 3477,
+      "DOS_SLOWHTTPTEST": 3299,
+      "DDOS": 0,
+      "PORTSCAN": 0,
+      "WEB_ATTACK_BRUTE_FORCE": 905,
+      "WEB_ATTACK_XSS": 391,
+      "WEB_ATTACK_SQL_INJECTION": 12,
+      "BOT": 1179,
+      "INFILTRATION": 21,
+      "FTP_PATATOR": 4764,
+      "SSH_PATATOR": 3537,
+      "HEARTBLEED": 7
+    },
+    "validation": {
+      "BENIGN": 409568,
+      "DOS_HULK": 46214,
+      "DOS_GOLDENEYE": 2059,
+      "DOS_SLOWLORIS": 1160,
+      "DOS_SLOWHTTPTEST": 1100,
+      "DDOS": 0,
+      "PORTSCAN": 0,
+      "WEB_ATTACK_BRUTE_FORCE": 301,
+      "WEB_ATTACK_XSS": 130,
+      "WEB_ATTACK_SQL_INJECTION": 4,
+      "BOT": 394,
+      "INFILTRATION": 8,
+      "FTP_PATATOR": 1587,
+      "SSH_PATATOR": 1180,
+      "HEARTBLEED": 2
+    },
+    "test": {
+      "BENIGN": 225255,
+      "DOS_HULK": 0,
+      "DOS_GOLDENEYE": 0,
+      "DOS_SLOWLORIS": 0,
+      "DOS_SLOWHTTPTEST": 0,
+      "DDOS": 128027,
+      "PORTSCAN": 158930,
+      "WEB_ATTACK_BRUTE_FORCE": 0,
+      "WEB_ATTACK_XSS": 0,
+      "WEB_ATTACK_SQL_INJECTION": 0,
+      "BOT": 0,
+      "INFILTRATION": 0,
+      "FTP_PATATOR": 0,
+      "SSH_PATATOR": 0,
+      "HEARTBLEED": 0
+    }
+  },
+  "xgb": {
+    "seconds": 136.58433120000336,
+    "best_iteration": 199,
+    "validation": {
+      "accuracy": 0.9974833245993698,
+      "macro": {
+        "precision": 0.6669902149848305,
+        "recall": 0.7779350149699282,
+        "f1": 0.7046321267801482,
+        "fpr": 0.00018117331940432828
+      },
+      "weighted": {
+        "precision": 0.9987237485070146,
+        "recall": 0.9974833245993698,
+        "f1": 0.9980241621484449,
+        "fpr": 0.00020092439043478558
+      },
+      "per_class": {
+        "BENIGN": {
+          "tp": 408618,
+          "tn": 54128,
+          "fp": 11,
+          "fn": 950,
+          "precision": 0.9999730807162487,
+          "recall": 0.9976804828502227,
+          "f1": 0.9988254662385708,
+          "fpr": 0.00020318070152754945,
+          "accuracy": 0.9979275706426688,
+          "support": 409568
+        },
+        "DOS_HULK": {
+          "tp": 46193,
+          "tn": 417410,
+          "fp": 83,
+          "fn": 21,
+          "precision": 0.9982064136917624,
+          "recall": 0.9995455922447744,
+          "f1": 0.9988755541139582,
+          "fpr": 0.0001988057284792799,
+          "accuracy": 0.9997757204441597,
+          "support": 46214
+        },
+        "DOS_GOLDENEYE": {
+          "tp": 2056,
+          "tn": 461615,
+          "fp": 33,
+          "fn": 3,
+          "precision": 0.9842029679272379,
+          "recall": 0.9985429820301117,
+          "f1": 0.991321118611379,
+          "fpr": 7.14830346930995e-05,
+          "accuracy": 0.9999223647691322,
+          "support": 2059
+        },
+        "DOS_SLOWLORIS": {
+          "tp": 1154,
+          "tn": 462532,
+          "fp": 15,
+          "fn": 6,
+          "precision": 0.9871685201026519,
+          "recall": 0.9948275862068966,
+          "f1": 0.990983254615715,
+          "fpr": 3.242913693094972e-05,
+          "accuracy": 0.9999547127819938,
+          "support": 1160
+        },
+        "DOS_SLOWHTTPTEST": {
+          "tp": 1098,
+          "tn": 462571,
+          "fp": 36,
+          "fn": 2,
+          "precision": 0.9682539682539683,
+          "recall": 0.9981818181818182,
+          "f1": 0.9829901521933752,
+          "fpr": 7.781983411405362e-05,
+          "accuracy": 0.9999180517007507,
+          "support": 1100
+        },
+        "DDOS": {
+          "tp": 0,
+          "tn": 463707,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "accuracy": 1.0,
+          "support": 0
+        },
+        "PORTSCAN": {
+          "tp": 0,
+          "tn": 463707,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "accuracy": 1.0,
+          "support": 0
+        },
+        "WEB_ATTACK_BRUTE_FORCE": {
+          "tp": 170,
+          "tn": 463028,
+          "fp": 378,
+          "fn": 131,
+          "precision": 0.3102189781021898,
+          "recall": 0.5647840531561462,
+          "f1": 0.4004711425206125,
+          "fpr": 0.0008156994082942387,
+          "accuracy": 0.9989023240968974,
+          "support": 301
+        },
+        "WEB_ATTACK_XSS": {
+          "tp": 81,
+          "tn": 463086,
+          "fp": 491,
+          "fn": 49,
+          "precision": 0.14160839160839161,
+          "recall": 0.6230769230769231,
+          "f1": 0.23076923076923075,
+          "fpr": 0.0010591552212469556,
+          "accuracy": 0.9988354715369835,
+          "support": 130
+        },
+        "WEB_ATTACK_SQL_INJECTION": {
+          "tp": 2,
+          "tn": 463701,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "fpr": 4.313105586981322e-06,
+          "accuracy": 0.9999913738632369,
+          "support": 4
+        },
+        "BOT": {
+          "tp": 391,
+          "tn": 463207,
+          "fp": 106,
+          "fn": 3,
+          "precision": 0.7867203219315896,
+          "recall": 0.9923857868020305,
+          "f1": 0.8776655443322111,
+          "fpr": 0.00022878701871089307,
+          "accuracy": 0.999764937773206,
+          "support": 394
+        },
+        "INFILTRATION": {
+          "tp": 8,
+          "tn": 463695,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8,
+          "fpr": 8.626285586123757e-06,
+          "accuracy": 0.9999913738632369,
+          "support": 8
+        },
+        "FTP_PATATOR": {
+          "tp": 1587,
+          "tn": 462115,
+          "fp": 5,
+          "fn": 0,
+          "precision": 0.996859296482412,
+          "recall": 1.0,
+          "f1": 0.9984271783579741,
+          "fpr": 1.0819700510689865e-05,
+          "accuracy": 0.9999892173290461,
+          "support": 1587
+        },
+        "SSH_PATATOR": {
+          "tp": 1180,
+          "tn": 462525,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.9983079526226735,
+          "recall": 1.0,
+          "f1": 0.9991532599491956,
+          "fpr": 4.324071892019277e-06,
+          "accuracy": 0.9999956869316184,
+          "support": 1180
+        },
+        "HEARTBLEED": {
+          "tp": 2,
+          "tn": 463704,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8,
+          "fpr": 2.1565434920908767e-06,
+          "accuracy": 0.9999978434658092,
+          "support": 2
+        }
+      }
+    },
+    "test": {
+      "accuracy": 0.4372896378843135,
+      "macro": {
+        "precision": 0.03479497551760992,
+        "recall": 0.06629079635672165,
+        "f1": 0.04563622740384297,
+        "fpr": 0.05847560905548087
+      },
+      "weighted": {
+        "precision": 0.22952631557497352,
+        "recall": 0.4372896378843135,
+        "f1": 0.30104102609425337,
+        "fpr": 0.3144237737165264
+      },
+      "per_class": {
+        "BENIGN": {
+          "tp": 223985,
+          "tn": 81790,
+          "fp": 205167,
+          "fn": 1270,
+          "precision": 0.5219246327641488,
+          "recall": 0.9943619453508247,
+          "f1": 0.6845434110576445,
+          "fpr": 0.71497471746638,
+          "accuracy": 0.5969696141441434,
+          "support": 225255
+        },
+        "DOS_HULK": {
+          "tp": 0,
+          "tn": 430699,
+          "fp": 81513,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.15913918455639461,
+          "accuracy": 0.8408608154436054,
+          "support": 0
+        },
+        "DOS_GOLDENEYE": {
+          "tp": 0,
+          "tn": 512211,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 1.9523166188999868e-06,
+          "accuracy": 0.9999980476833811,
+          "support": 0
+        },
+        "DOS_SLOWLORIS": {
+          "tp": 0,
+          "tn": 512189,
+          "fp": 23,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 4.4903282234699696e-05,
+          "accuracy": 0.9999550967177653,
+          "support": 0
+        },
+        "DOS_SLOWHTTPTEST": {
+          "tp": 0,
+          "tn": 512170,
+          "fp": 42,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 8.199729799379944e-05,
+          "accuracy": 0.9999180027020061,
+          "support": 0
+        },
+        "DDOS": {
+          "tp": 0,
+          "tn": 384185,
+          "fp": 0,
+          "fn": 128027,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "accuracy": 0.7500507602320914,
+          "support": 128027
+        },
+        "PORTSCAN": {
+          "tp": 0,
+          "tn": 353282,
+          "fp": 0,
+          "fn": 158930,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "accuracy": 0.6897183197582251,
+          "support": 158930
+        },
+        "WEB_ATTACK_BRUTE_FORCE": {
+          "tp": 0,
+          "tn": 511969,
+          "fp": 243,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0004744129383926968,
+          "accuracy": 0.9995255870616073,
+          "support": 0
+        },
+        "WEB_ATTACK_XSS": {
+          "tp": 0,
+          "tn": 512048,
+          "fp": 164,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.00032017992549959783,
+          "accuracy": 0.9996798200745004,
+          "support": 0
+        },
+        "WEB_ATTACK_SQL_INJECTION": {
+          "tp": 0,
+          "tn": 512210,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 3.9046332377999735e-06,
+          "accuracy": 0.9999960953667621,
+          "support": 0
+        },
+        "BOT": {
+          "tp": 0,
+          "tn": 511277,
+          "fp": 935,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0018254160386714875,
+          "accuracy": 0.9981745839613285,
+          "support": 0
+        },
+        "INFILTRATION": {
+          "tp": 0,
+          "tn": 512212,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "accuracy": 1.0,
+          "support": 0
+        },
+        "FTP_PATATOR": {
+          "tp": 0,
+          "tn": 512212,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "accuracy": 1.0,
+          "support": 0
+        },
+        "SSH_PATATOR": {
+          "tp": 0,
+          "tn": 512075,
+          "fp": 137,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0002674673767892982,
+          "accuracy": 0.9997325326232107,
+          "support": 0
+        },
+        "HEARTBLEED": {
+          "tp": 0,
+          "tn": 512212,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "accuracy": 1.0,
+          "support": 0
+        }
+      }
+    }
+  },
+  "if": {
+    "seconds": 28.23954479999884,
+    "threshold": 1.0,
+    "validation": {
+      "threshold": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 2.4415969997656067e-06,
+      "accuracy": 0.8832452389116403,
+      "support": {
+        "normal": 409568,
+        "anomaly": 54139
+      },
+      "alert_count": 1,
+      "roc_auc": 0.8380812369694333,
+      "pr_auc": 0.5743043289384122
+    },
+    "test": {
+      "threshold": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0,
+      "accuracy": 0.4397690799903165,
+      "support": {
+        "normal": 225255,
+        "anomaly": 286957
+      },
+      "alert_count": 0,
+      "roc_auc": 0.6030633201181355,
+      "pr_auc": 0.5978193566870984
+    },
+    "threshold_selection": {
+      "strategy": "fpr<=0.01 约束下取 recall 最大",
+      "selected_on": "validation",
+      "grid_size": 101,
+      "max_fpr": 0.01,
+      "min_recall": 0.05,
+      "warning": "验证集 recall=0.0000 低于 min_recall=0.05；说明当前特征与模型在该数据上几乎无法区分异常，阈值已被推到极端，不得把该 IF 结果当作可用检测器上线"
+    }
+  },
+  "note": "按采集日切分的真实数据实验；训练集未见类别 XGBoost 不可能预测，这是闭集分类器的真实局限，不是代码故障。"
+}
