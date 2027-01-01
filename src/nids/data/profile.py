@@ -155,6 +155,15 @@ def profile_csv(path: Path, chunksize: int = 200000) -> Dict[str, object]:
     }
 
 
+def _display_raw_dir(raw_dir: Path) -> str:
+    """报告只记录相对路径或目录名，避免把本机绝对路径写进可提交的 JSON。"""
+    root = Path(__file__).resolve().parents[3]
+    try:
+        return raw_dir.resolve().relative_to(root).as_posix()
+    except ValueError:
+        return raw_dir.name
+
+
 def profile_directory(raw_dir: Path, chunksize: int = 200000) -> Dict[str, object]:
     """对目录下所有 CSV 做画像，汇总为一份报告。"""
     raw_dir = Path(raw_dir)
@@ -179,7 +188,7 @@ def profile_directory(raw_dir: Path, chunksize: int = 200000) -> Dict[str, objec
     return {
         "feature_schema_version": FEATURE_SCHEMA_VERSION,
         "label_map_version": LABEL_MAP_VERSION,
-        "raw_dir": str(raw_dir),
+        "raw_dir": _display_raw_dir(raw_dir),
         "file_count": len(files),
         "total_rows": total_rows,
         "label_counts_total": merged_labels,

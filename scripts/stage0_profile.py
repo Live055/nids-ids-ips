@@ -1,6 +1,6 @@
 """阶段 0 入口：对 data/raw/ 下所有 CICIDS2017 CSV 做数据画像。
 
-用法（在工程根目录 E:\\Desktop\\job01\\000\\nids 下执行）：
+用法（在工程根目录执行）：
     python scripts/stage0_profile.py
     python scripts/stage0_profile.py --raw data/raw --out data/processed/profile_report.json
 """

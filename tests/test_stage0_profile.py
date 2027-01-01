@@ -1,5 +1,7 @@
 """阶段 0 数据画像测试（合成小 CSV，不依赖真实数据集）。"""
 
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
@@ -75,3 +77,6 @@ def test_profile_directory_aggregates(tmp_path):
     assert rep["total_rows"] == 6
     assert rep["missing_registered_labels"] == sorted(set(RAW_TO_CANONICAL) - set(rep["label_counts_total"]))
     assert len(rep["missing_registered_labels"]) == 12  # 15 类里只出现 3 类
+    # 报告不得泄露本机绝对路径
+    assert not Path(rep["raw_dir"]).is_absolute()
+    assert "pytest" not in rep["raw_dir"]
